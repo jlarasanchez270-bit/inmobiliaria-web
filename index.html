@@ -11,7 +11,9 @@
       --primary-dark: #142942;
       --accent: #3b82f6;
       --text: #1e293b;
+      --text-light: #64748b;
       --white: #ffffff;
+      --bg-light: #f8fafc;
       --header-h: 76px;
       --radius: 10px;
       --shadow: 0 4px 24px rgba(0, 0, 0, 0.1);
@@ -241,6 +243,91 @@
       gap: 1rem;
     }
 
+    /* ===== DESCRIPCIÓN DE LA VIVIENDA ===== */
+    .descripcion {
+      padding: 5rem 0;
+      background: var(--bg-light);
+    }
+
+    .descripcion__header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .descripcion__header h2 {
+      font-size: 2rem;
+      color: var(--primary);
+      margin-bottom: 0.75rem;
+    }
+
+    .descripcion__header p {
+      color: var(--text-light);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .descripcion__grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+
+    .descripcion__card {
+      background: var(--white);
+      border-radius: 14px;
+      padding: 2rem;
+      box-shadow: var(--shadow);
+    }
+
+    .descripcion__card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .descripcion__card.beneficios h3 {
+      color: #166534;
+    }
+
+    .descripcion__card.puntos h3 {
+      color: #9a3412;
+    }
+
+    .descripcion__card ul li {
+      padding: 0.55rem 0;
+      padding-left: 1.5rem;
+      position: relative;
+      color: var(--text);
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .descripcion__card ul li:last-child {
+      border-bottom: none;
+    }
+
+    .descripcion__card.beneficios ul li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: #16a34a;
+      font-weight: 700;
+    }
+
+    .descripcion__card.puntos ul li::before {
+      content: "!";
+      position: absolute;
+      left: 0;
+      color: #ea580c;
+      font-weight: 700;
+    }
+
+    .descripcion__cta {
+      text-align: center;
+      margin-top: 2.5rem;
+    }
+
     /* ===== Responsive ===== */
     @media (max-width: 920px) {
       .nav {
@@ -299,6 +386,10 @@
         width: 100%;
         max-width: 290px;
       }
+
+      .descripcion__grid {
+        grid-template-columns: 1fr;
+      }
     }
 
     @media (max-width: 480px) {
@@ -318,11 +409,10 @@
       <nav class="nav" aria-label="Menú principal">
         <ul class="nav__list">
           <li><a href="#inicio" class="nav__link">Inicio</a></li>
+          <li><a href="#descripcion" class="nav__link">Descripción</a></li>
           <li><a href="#propiedades" class="nav__link">Propiedades</a></li>
           <li><a href="#comprar" class="nav__link">Comprar</a></li>
           <li><a href="#alquilar" class="nav__link">Alquilar</a></li>
-          <li><a href="#vender" class="nav__link">Vender</a></li>
-          <li><a href="#nosotros" class="nav__link">Nosotros</a></li>
           <li><a href="#contacto" class="nav__link">Contacto</a></li>
         </ul>
       </nav>
@@ -351,8 +441,51 @@
         Te acompañamos en cada paso hasta que encuentres el hogar perfecto.
       </p>
       <div class="hero__buttons">
-        <a href="#propiedades" class="btn btn--primary">Ver propiedades</a>
+        <a href="#descripcion" class="btn btn--primary">Ver descripción</a>
         <a href="#contacto" class="btn btn--outline">Hablar con un asesor</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== DESCRIPCIÓN DE LA VIVIENDA ========== -->
+  <section class="descripcion" id="descripcion">
+    <div class="container">
+      <div class="descripcion__header">
+        <h2>Descripción de la vivienda</h2>
+        <p>Conoce en detalle los puntos fuertes y los aspectos a tener en cuenta de esta propiedad.</p>
+      </div>
+
+      <div class="descripcion__grid">
+        <!-- Beneficios -->
+        <div class="descripcion__card beneficios">
+          <h3>✓ Beneficios</h3>
+          <ul>
+            <li>Ubicación excelente en zona residencial tranquila y bien comunicada</li>
+            <li>Luminosidad natural durante casi todo el día</li>
+            <li>Distribución práctica y espacios amplios</li>
+            <li>Posibilidad de reforma personalizada según tus gustos</li>
+            <li>Zonas comunes cuidadas y buen estado general del edificio</li>
+            <li>Cerca de colegios, supermercados y transporte público</li>
+            <li>Buena relación calidad-precio para la zona</li>
+          </ul>
+        </div>
+
+        <!-- Puntos a tener en cuenta -->
+        <div class="descripcion__card puntos">
+          <h3>! Puntos a tener en cuenta</h3>
+          <ul>
+            <li>Puede necesitar una actualización de cocina y baños</li>
+            <li>La orientación puede generar algo de calor en verano</li>
+            <li>Plaza de garaje no incluida (se puede valorar por separado)</li>
+            <li>Edificio con más de 20 años (aunque bien mantenido)</li>
+            <li>Algunas ventanas podrían mejorar el aislamiento acústico</li>
+            <li>Gastos de comunidad a revisar con el administrador</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="descripcion__cta">
+        <a href="#contacto" class="btn btn--primary">Solicitar más información</a>
       </div>
     </div>
   </section>
@@ -367,7 +500,6 @@
       toggle.setAttribute('aria-expanded', isOpen);
     });
 
-    // Cerrar menú al hacer clic en un enlace
     document.querySelectorAll('.nav__link').forEach(link => {
       link.addEventListener('click', () => {
         nav.classList.remove('is-open');
