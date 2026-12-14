@@ -251,19 +251,47 @@
 
     .descripcion__header {
       text-align: center;
-      margin-bottom: 3rem;
+      margin-bottom: 2.5rem;
     }
 
     .descripcion__header h2 {
       font-size: 2rem;
       color: var(--primary);
-      margin-bottom: 0.75rem;
+      margin-bottom: 0.5rem;
     }
 
     .descripcion__header p {
       color: var(--text-light);
-      max-width: 600px;
+      max-width: 620px;
       margin: 0 auto;
+    }
+
+    .datos-vivienda {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 1rem;
+      background: var(--white);
+      border-radius: 14px;
+      padding: 1.5rem 1.75rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 2.5rem;
+      text-align: center;
+    }
+
+    .dato {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .dato strong {
+      font-size: 1.25rem;
+      color: var(--primary);
+    }
+
+    .dato span {
+      font-size: 0.85rem;
+      color: var(--text-light);
     }
 
     .descripcion__grid {
@@ -396,6 +424,10 @@
       .container {
         padding: 0 1.15rem;
       }
+
+      .datos-vivienda {
+        grid-template-columns: 1fr 1fr;
+      }
     }
   </style>
 </head>
@@ -452,7 +484,35 @@
     <div class="container">
       <div class="descripcion__header">
         <h2>Descripción de la vivienda</h2>
-        <p>Conoce en detalle los puntos fuertes y los aspectos a tener en cuenta de esta propiedad.</p>
+        <p>Piso en venta en el barrio de Russafa (Valencia capital). Información clara y transparente para que tomes la mejor decisión.</p>
+      </div>
+
+      <!-- Datos concretos -->
+      <div class="datos-vivienda">
+        <div class="dato">
+          <strong>285.000 €</strong>
+          <span>Precio</span>
+        </div>
+        <div class="dato">
+          <strong>92 m²</strong>
+          <span>Superficie</span>
+        </div>
+        <div class="dato">
+          <strong>3</strong>
+          <span>Habitaciones</span>
+        </div>
+        <div class="dato">
+          <strong>2</strong>
+          <span>Baños</span>
+        </div>
+        <div class="dato">
+          <strong>3ª</strong>
+          <span>Planta</span>
+        </div>
+        <div class="dato">
+          <strong>Sí</strong>
+          <span>Ascensor</span>
+        </div>
       </div>
 
       <div class="descripcion__grid">
@@ -460,13 +520,13 @@
         <div class="descripcion__card beneficios">
           <h3>✓ Beneficios</h3>
           <ul>
-            <li>Ubicación excelente en zona residencial tranquila y bien comunicada</li>
-            <li>Luminosidad natural durante casi todo el día</li>
-            <li>Distribución práctica y espacios amplios</li>
-            <li>Posibilidad de reforma personalizada según tus gustos</li>
-            <li>Zonas comunes cuidadas y buen estado general del edificio</li>
-            <li>Cerca de colegios, supermercados y transporte público</li>
-            <li>Buena relación calidad-precio para la zona</li>
+            <li>Ubicación privilegiada en Russafa, uno de los barrios más demandados de Valencia</li>
+            <li>Piso exterior con muy buena luminosidad natural</li>
+            <li>Distribución práctica: salón-comedor amplio, cocina independiente y 3 dormitorios</li>
+            <li>A 5 minutos andando del Parque Central y de la estación de tren</li>
+            <li>Zona con gran oferta de comercios, restaurantes y servicios</li>
+            <li>Buena comunicación con autobús y metro cercanos</li>
+            <li>Precio competitivo respecto a la media del barrio</li>
           </ul>
         </div>
 
@@ -474,18 +534,18 @@
         <div class="descripcion__card puntos">
           <h3>! Puntos a tener en cuenta</h3>
           <ul>
-            <li>Puede necesitar una actualización de cocina y baños</li>
-            <li>La orientación puede generar algo de calor en verano</li>
-            <li>Plaza de garaje no incluida (se puede valorar por separado)</li>
-            <li>Edificio con más de 20 años (aunque bien mantenido)</li>
-            <li>Algunas ventanas podrían mejorar el aislamiento acústico</li>
-            <li>Gastos de comunidad a revisar con el administrador</li>
+            <li>Cocina y baños necesitan una actualización moderna</li>
+            <li>No incluye plaza de garaje (se puede buscar en la zona)</li>
+            <li>Edificio del año 1998: en buen estado, pero con más de 25 años</li>
+            <li>Orientación oeste: más calor en las tardes de verano</li>
+            <li>Las ventanas originales podrían mejorar el aislamiento acústico</li>
+            <li>Gastos de comunidad aproximados: 65 €/mes (consultar con la comunidad)</li>
           </ul>
         </div>
       </div>
 
       <div class="descripcion__cta">
-        <a href="#contacto" class="btn btn--primary">Solicitar más información</a>
+        <a href="#contacto" class="btn btn--primary">Solicitar más información o visita</a>
       </div>
     </div>
   </section>
