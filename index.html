@@ -10,13 +10,10 @@
 
   <header class="header">
     <div class="container header__inner">
-      <!-- Logo enlazado a Inicio -->
       <a href="index.html" class="logo">Inmobiliaria<span>.</span></a>
 
       <nav class="nav" aria-label="Menú principal">
         <ul class="nav__list">
-
-          <!-- 1. Comprar -->
           <li class="nav__item">
             <a href="#" class="nav__link">Comprar <span class="arrow">▼</span></a>
             <ul class="submenu">
@@ -26,8 +23,6 @@
               <li><a href="propiedades.html">Obra nueva</a></li>
             </ul>
           </li>
-
-          <!-- 2. Alquilar -->
           <li class="nav__item">
             <a href="#" class="nav__link">Alquilar <span class="arrow">▼</span></a>
             <ul class="submenu">
@@ -37,8 +32,6 @@
               <li><a href="propiedades.html">Locales comerciales</a></li>
             </ul>
           </li>
-
-          <!-- 3. Vender -->
           <li class="nav__item">
             <a href="#" class="nav__link">Vender <span class="arrow">▼</span></a>
             <ul class="submenu">
@@ -47,8 +40,15 @@
               <li><a href="contacto.html">Asesoramiento de venta</a></li>
             </ul>
           </li>
-
-          <!-- 4. Nosotros -->
+          <li class="nav__item">
+            <a href="#" class="nav__link">Blog <span class="arrow">▼</span></a>
+            <ul class="submenu">
+              <li><a href="blog.html">Cómo comprar una casa</a></li>
+              <li><a href="blog.html">Cómo vender tu vivienda</a></li>
+              <li><a href="blog.html">Consejos de hipoteca</a></li>
+              <li><a href="blog.html">Guías y trámites</a></li>
+            </ul>
+          </li>
           <li class="nav__item">
             <a href="#" class="nav__link">Nosotros <span class="arrow">▼</span></a>
             <ul class="submenu">
@@ -58,7 +58,6 @@
               <li><a href="contacto.html">Contacto</a></li>
             </ul>
           </li>
-
         </ul>
       </nav>
 
@@ -98,14 +97,11 @@
   <script>
     const toggle = document.querySelector('.menu-toggle');
     const nav = document.querySelector('.nav');
-
     toggle.addEventListener('click', () => {
       const isOpen = nav.classList.toggle('is-open');
       toggle.classList.toggle('is-active');
       toggle.setAttribute('aria-expanded', isOpen);
     });
-
-    // Abrir submenús en móvil
     document.querySelectorAll('.nav__item').forEach(item => {
       const link = item.querySelector('.nav__link');
       if (link && item.querySelector('.submenu')) {
