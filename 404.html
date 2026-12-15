@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Página no encontrada | Inmobiliaria Valencia</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .error-page {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem 1.5rem;
+      padding-top: calc(var(--header-h) + 2rem);
+      background: var(--bg-light);
+    }
+    .error-page__content {
+      max-width: 520px;
+    }
+    .error-page__code {
+      font-size: clamp(5rem, 15vw, 8rem);
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+    .error-page__title {
+      font-size: 1.75rem;
+      color: var(--text);
+      margin-bottom: 1rem;
+    }
+    .error-page__text {
+      color: var(--text-light);
+      margin-bottom: 2rem;
+      font-size: 1.05rem;
+    }
+    .error-page__buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="container header__inner">
+      <a href="index.html" class="logo">Inmobiliaria<span>.</span></a>
+      <a href="index.html" class="btn btn--primary">Volver al inicio</a>
+    </div>
+  </header>
+
+  <main class="error-page">
+    <div class="error-page__content">
+      <div class="error-page__code">404</div>
+      <h1 class="error-page__title">Página no encontrada</h1>
+      <p class="error-page__text">
+        Lo sentimos, la página que buscas no existe o ha sido movida.
+        Puedes volver al inicio o explorar nuestras propiedades.
+      </p>
+      <div class="error-page__buttons">
+        <a href="index.html" class="btn btn--primary">Volver al inicio</a>
+        <a href="propiedades.html" class="btn btn--primary" style="background: transparent; color: var(--primary); border: 2px solid var(--primary);">Ver propiedades</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__bottom" style="border-top: none;">
+        <p>© 2026 Inmobiliaria Valencia. Todos los derechos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
