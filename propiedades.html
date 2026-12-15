@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Propiedades en venta | Inmobiliaria Valencia</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="container header__inner">
+      <a href="index.html" class="logo">Inmobiliaria<span>.</span></a>
+
+      <nav class="nav" aria-label="Menú principal">
+        <ul class="nav__list">
+          <li><a href="index.html" class="nav__link">Inicio</a></li>
+          <li><a href="descripcion.html" class="nav__link">Descripción</a></li>
+          <li><a href="propiedades.html" class="nav__link active">Propiedades</a></li>
+          <li><a href="contacto.html" class="nav__link">Contacto</a></li>
+        </ul>
+      </nav>
+
+      <a href="contacto.html" class="btn btn--primary">Agendar visita</a>
+
+      <button class="menu-toggle" aria-label="Abrir menú" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <section class="page-header">
+    <div class="container">
+      <h1>Propiedades en venta</h1>
+      <p>Selección de viviendas disponibles en Valencia y alrededores.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="propiedades-grid">
+
+        <article class="propiedad-card">
+          <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80" alt="Piso en Russafa">
+          <div class="propiedad-card__body">
+            <div class="propiedad-card__precio">285.000 €</div>
+            <h3 class="propiedad-card__titulo">Piso en Russafa</h3>
+            <p class="propiedad-card__meta">92 m² · 3 hab · 2 baños · 3ª planta</p>
+            <a href="descripcion.html" class="btn btn--primary">Ver detalles</a>
+          </div>
+        </article>
+
+        <article class="propiedad-card">
+          <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80" alt="Piso en Ruzafa">
+          <div class="propiedad-card__body">
+            <div class="propiedad-card__precio">320.000 €</div>
+            <h3 class="propiedad-card__titulo">Piso reformado en Ruzafa</h3>
+            <p class="propiedad-card__meta">85 m² · 2 hab · 2 baños · con terraza</p>
+            <a href="contacto.html" class="btn btn--primary">Consultar</a>
+          </div>
+        </article>
+
+        <article class="propiedad-card">
+          <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=800&q=80" alt="Ático en Campanar">
+          <div class="propiedad-card__body">
+            <div class="propiedad-card__precio">410.000 €</div>
+            <h3 class="propiedad-card__titulo">Ático en Campanar</h3>
+            <p class="propiedad-card__meta">110 m² · 3 hab · 2 baños · terraza 25 m²</p>
+            <a href="contacto.html" class="btn btn--primary">Consultar</a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>© 2026 Inmobiliaria Valencia. Todos los derechos reservados.</p>
+  </footer>
+
+  <script>
+    const toggle = document.querySelector('.menu-toggle');
+    const nav = document.querySelector('.nav');
+
+    toggle.addEventListener('click', () => {
+      const isOpen = nav.classList.toggle('is-open');
+      toggle.classList.toggle('is-active');
+      toggle.setAttribute('aria-expanded', isOpen);
+    });
+
+    document.querySelectorAll('.nav__link').forEach(link => {
+      link.addEventListener('click', () => {
+        nav.classList.remove('is-open');
+        toggle.classList.remove('is-active');
+        toggle.setAttribute('aria-expanded', false);
+      });
+    });
+  </script>
+
+</body>
+</html>
