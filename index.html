@@ -3,11 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Inmobiliaria en Valencia. Pisos, áticos, obra nueva y servicios. Asesoramiento personalizado para comprar o vender tu vivienda.">
   <title>Inicio | Inmobiliaria Valencia</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-
   <header class="header">
     <div class="container header__inner">
       <a href="index.html" class="logo">Inmobiliaria<span>.</span></a>
@@ -20,6 +21,7 @@
               <li><a href="propiedades.html">Casas y chalets</a></li>
               <li><a href="aticos.html">Áticos</a></li>
               <li><a href="obra-nueva.html">Obra nueva</a></li>
+              <li><a href="tienda.html">Tienda de servicios</a></li>
             </ul>
           </li>
           <li class="nav__item">
@@ -27,54 +29,33 @@
             <ul class="submenu">
               <li><a href="propiedades.html">Pisos de alquiler</a></li>
               <li><a href="propiedades.html">Casas de alquiler</a></li>
-              <li><a href="propiedades.html">Habitaciones</a></li>
-              <li><a href="propiedades.html">Locales comerciales</a></li>
             </ul>
           </li>
           <li class="nav__item">
-            <a href="#" class="nav__link">Vender <span class="arrow">▼</span></a>
+            <a href="#" class="nav__link">Más <span class="arrow">▼</span></a>
             <ul class="submenu">
-              <li><a href="contacto.html">Valorar mi vivienda</a></li>
-              <li><a href="contacto.html">Publicar anuncio</a></li>
-              <li><a href="contacto.html">Asesoramiento de venta</a></li>
-            </ul>
-          </li>
-          <li class="nav__item">
-            <a href="#" class="nav__link">Blog <span class="arrow">▼</span></a>
-            <ul class="submenu">
-              <li><a href="blog.html">Cómo comprar una casa</a></li>
-              <li><a href="blog.html">Cómo vender tu vivienda</a></li>
-              <li><a href="blog.html">Consejos de hipoteca</a></li>
-              <li><a href="blog.html">Guías y trámites</a></li>
-            </ul>
-          </li>
-          <li class="nav__item">
-            <a href="#" class="nav__link">Nosotros <span class="arrow">▼</span></a>
-            <ul class="submenu">
-              <li><a href="descripcion.html">Quiénes somos</a></li>
-              <li><a href="descripcion.html">Nuestro equipo</a></li>
-              <li><a href="contacto.html">Oficinas</a></li>
+              <li><a href="minijuego.html">Minijuego</a></li>
+              <li><a href="blog.html">Blog</a></li>
               <li><a href="contacto.html">Contacto</a></li>
             </ul>
           </li>
         </ul>
       </nav>
       <a href="contacto.html" class="btn btn--primary">Agendar visita</a>
-      <button class="menu-toggle" aria-label="Abrir menú" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
+      <button class="menu-toggle" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span><span></span></button>
     </div>
   </header>
 
   <section class="hero">
-    <div class="hero__bg"></div>
+    <div class="hero__bg" role="img" aria-label="Fachada de vivienda moderna en Valencia"></div>
     <div class="container hero__content">
       <p class="hero__tag">Inmobiliaria en Valencia</p>
       <h1 class="hero__title">Tu próximo hogar<br><span>está aquí</span></h1>
       <p class="hero__text">Propiedades exclusivas, asesoramiento personalizado y total transparencia. Te acompañamos en cada paso hasta que encuentres el hogar perfecto.</p>
       <div class="hero__buttons">
-        <a href="obra-nueva.html" class="btn btn--primary">Ver obra nueva</a>
-        <a href="contacto.html" class="btn btn--outline">Hablar con un asesor</a>
+        <a href="propiedades.html" class="btn btn--primary">Ver propiedades</a>
+        <a href="obra-nueva.html" class="btn btn--outline">Obra nueva</a>
+        <a href="tienda.html" class="btn btn--outline">Tienda</a>
       </div>
     </div>
   </section>
@@ -94,16 +75,18 @@
             <li><a href="index.html">Inicio</a></li>
             <li><a href="propiedades.html">Propiedades</a></li>
             <li><a href="obra-nueva.html">Obra nueva</a></li>
+            <li><a href="tienda.html">Tienda</a></li>
+            <li><a href="minijuego.html">Minijuego</a></li>
             <li><a href="contacto.html">Contacto</a></li>
           </ul>
         </div>
         <div class="footer__col">
           <h4>Legal</h4>
           <ul>
-            <li><a href="#">Aviso legal</a></li>
-            <li><a href="#">Política de privacidad</a></li>
-            <li><a href="#">Política de cookies</a></li>
-            <li><a href="#">Términos y condiciones</a></li>
+            <li><a href="aviso-legal.html">Aviso legal</a></li>
+            <li><a href="privacidad.html">Política de privacidad</a></li>
+            <li><a href="cookies.html">Política de cookies</a></li>
+            <li><a href="condiciones-venta.html">Condiciones de venta</a></li>
           </ul>
         </div>
         <div class="footer__col">
@@ -122,25 +105,6 @@
     </div>
   </footer>
 
-  <script>
-    const toggle = document.querySelector('.menu-toggle');
-    const nav = document.querySelector('.nav');
-    toggle.addEventListener('click', () => {
-      const isOpen = nav.classList.toggle('is-open');
-      toggle.classList.toggle('is-active');
-      toggle.setAttribute('aria-expanded', isOpen);
-    });
-    document.querySelectorAll('.nav__item').forEach(item => {
-      const link = item.querySelector('.nav__link');
-      if (link && item.querySelector('.submenu')) {
-        link.addEventListener('click', (e) => {
-          if (window.innerWidth <= 980) {
-            e.preventDefault();
-            item.classList.toggle('is-open');
-          }
-        });
-      }
-    });
-  </script>
+  <script src="common.js"></script>
 </body>
 </html>
