@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Piso reformado en Ruzafa | Inmobiliaria Valencia</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container header__inner">
+      <a href="index.html" class="logo">Inmobiliaria<span>.</span></a>
+      <a href="contacto.html" class="btn btn--primary">Agendar visita</a>
+      <button class="menu-toggle" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <section class="page-header">
+    <div class="container">
+      <h1>Piso reformado en Ruzafa</h1>
+      <p>Vivienda actualizada con terraza, en el corazón del barrio de Ruzafa.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="datos-vivienda">
+        <div class="dato"><strong>320.000 €</strong><span>Precio</span></div>
+        <div class="dato"><strong>85 m²</strong><span>Superficie</span></div>
+        <div class="dato"><strong>2</strong><span>Habitaciones</span></div>
+        <div class="dato"><strong>2</strong><span>Baños</span></div>
+        <div class="dato"><strong>Sí</strong><span>Terraza</span></div>
+        <div class="dato"><strong>Sí</strong><span>Reformado</span></div>
+      </div>
+
+      <div style="background:#fff;border-radius:14px;padding:2rem;box-shadow:0 4px 24px rgba(0,0,0,.1);margin-bottom:2.5rem;">
+        <h2 style="color:#1e3a5f;margin-bottom:1rem;font-size:1.35rem;">Descripción de la vivienda</h2>
+        <p style="color:#475569;line-height:1.8;margin-bottom:1rem;">
+          Piso de 85 m² completamente reformado en Ruzafa, con acabados modernos y una distribución abierta
+          que maximiza la luz natural. Cuenta con dos dormitorios, dos baños y una terraza privada ideal
+          para desayunar o disfrutar del clima mediterráneo.
+        </p>
+        <p style="color:#475569;line-height:1.8;margin-bottom:1rem;">
+          El barrio de Ruzafa es uno de los más vivos de Valencia: bares, restaurantes, mercados y vida cultural
+          a pie de calle. Perfecto para quienes buscan un estilo de vida urbano sin renunciar a la comodidad.
+        </p>
+        <p style="color:#475569;line-height:1.8;">
+          La reforma reciente permite entrar a vivir de inmediato, sin obras pendientes. Una opción muy interesante
+          tanto para uso propio como para inversión por la alta demanda de alquiler en la zona.
+        </p>
+      </div>
+
+      <div class="descripcion__grid">
+        <div class="descripcion__card beneficios">
+          <h3>✓ Beneficios</h3>
+          <ul>
+            <li>Reforma reciente: listo para entrar a vivir</li>
+            <li>Terraza privada</li>
+            <li>Ubicación céntrica en Ruzafa</li>
+            <li>Dos baños completos</li>
+            <li>Buena rentabilidad si se destina a alquiler</li>
+            <li>Zona con gran oferta de ocio y servicios</li>
+          </ul>
+        </div>
+        <div class="descripcion__card puntos">
+          <h3>! Puntos a tener en cuenta</h3>
+          <ul>
+            <li>Solo 2 dormitorios (no apto para familias grandes)</li>
+            <li>Zona con ambiente animado: algo de ruido en fines de semana</li>
+            <li>No incluye plaza de garaje</li>
+            <li>Gastos de comunidad a confirmar</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="descripcion__cta">
+        <a href="contacto.html" class="btn btn--primary">Solicitar visita o más información</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__bottom">
+        <p>© 2026 Inmobiliaria Valencia. Todos los derechos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const toggle = document.querySelector('.menu-toggle');
+    if (toggle) {
+      const nav = document.querySelector('.nav');
+      toggle.addEventListener('click', () => {
+        if (nav) {
+          const isOpen = nav.classList.toggle('is-open');
+          toggle.classList.toggle('is-active');
+          toggle.setAttribute('aria-expanded', isOpen);
+        }
+      });
+    }
+  </script>
+</body>
+</html>
