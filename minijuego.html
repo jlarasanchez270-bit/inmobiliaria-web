@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Minijuego Adivina el precio de viviendas en Valencia. Jugable en móvil.">
+  <title>Minijuego: Adivina el precio | Inmobiliaria Valencia</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container header__inner">
+      <a href="index.html" class="logo">Inmobiliaria<span>.</span></a>
+      <a href="propiedades.html" class="btn btn--primary">Ver propiedades</a>
+      <button class="menu-toggle" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <section class="page-header">
+    <div class="container">
+      <h1>Minijuego: Adivina el precio</h1>
+      <p>¿Cuánto crees que vale esta vivienda en Valencia? Ideal para jugar en el móvil.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="game-box">
+        <div class="game-instructions">
+          <h2>Instrucciones</h2>
+          <ol>
+            <li>Lee la ficha de la vivienda (zona, m², habitaciones).</li>
+            <li>Elige el precio que creas más cercano.</li>
+            <li>Gana puntos si aciertas o te acercas. Hay 5 rondas.</li>
+            <li>Funciona con dedo o ratón; pensado también para móvil.</li>
+          </ol>
+        </div>
+
+        <div id="game-start">
+          <button type="button" class="btn btn--primary" id="btn-start">Empezar a jugar</button>
+        </div>
+
+        <div id="game-play" hidden>
+          <p class="game-round">Ronda <span id="round">1</span> / 5 · Puntos: <span id="score">0</span></p>
+          <div class="game-card">
+            <img id="g-img" src="" alt="Vivienda del minijuego">
+            <h3 id="g-title"></h3>
+            <p id="g-meta"></p>
+          </div>
+          <div class="game-options" id="g-options" role="group" aria-label="Opciones de precio"></div>
+          <p id="g-feedback" class="game-feedback" aria-live="polite"></p>
+          <button type="button" class="btn btn--primary" id="btn-next" hidden>Siguiente</button>
+        </div>
+
+        <div id="game-end" hidden>
+          <h2>¡Fin de la partida!</h2>
+          <p>Has conseguido <strong id="final-score">0</strong> puntos de 500.</p>
+          <button type="button" class="btn btn--primary" id="btn-restart">Jugar otra vez</button>
+          <a href="propiedades.html" class="btn btn--primary" style="margin-left:0.5rem;background:#64748b;">Ver propiedades reales</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__bottom"><p>© 2026 Inmobiliaria Valencia.</p></div>
+    </div>
+  </footer>
+
+  <script src="common.js"></script>
+  <script>
+    const viviendas = [
+      { titulo: 'Piso en Russafa', meta: '92 m² · 3 hab · 2 baños', precio: 285000, img: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80' },
+      { titulo: 'Ático en Campanar', meta: '110 m² · 3 hab · terraza', precio: 410000, img: 'https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=800&q=80' },
+      { titulo: 'Casa en El Cabanyal', meta: '160 m² · 4 hab · cerca playa', precio: 425000, img: 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=800&q=80' },
+      { titulo: 'Piso en Patraix', meta: '95 m² · 3 hab · 4ª planta', precio: 249000, img: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80' },
+      { titulo: 'Ático L\'Eixample', meta: '145 m² · 4 hab · dúplex', precio: 565000, img: 'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=800&q=80' }
+    ];
+
+    let order = [], round = 0, score = 0, answered = false;
+
+    function fmt(n) { return n.toLocaleString('es-ES') + ' €'; }
+
+    function shuffle(a) {
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function start() {
+      order = shuffle([...viviendas]);
+      round = 0; score = 0; answered = false;
+      document.getElementById('game-start').hidden = true;
+      document.getElementById('game-end').hidden = true;
+      document.getElementById('game-play').hidden = false;
+      document.getElementById('score').textContent = '0';
+      showRound();
+    }
+
+    function showRound() {
+      answered = false;
+      const v = order[round];
+      document.getElementById('round').textContent = round + 1;
+      document.getElementById('g-img').src = v.img;
+      document.getElementById('g-img').alt = v.titulo;
+      document.getElementById('g-title').textContent = v.titulo;
+      document.getElementById('g-meta').textContent = v.meta;
+      document.getElementById('g-feedback').textContent = '';
+      document.getElementById('btn-next').hidden = true;
+
+      const wrong = [v.precio - 40000, v.precio + 55000, v.precio - 90000].map(n => Math.max(150000, n));
+      const opts = shuffle([v.precio, ...wrong]);
+      const box = document.getElementById('g-options');
+      box.innerHTML = '';
+      opts.forEach(p => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'btn btn--primary game-opt';
+        b.textContent = fmt(p);
+        b.onclick = () => choose(p, v.precio, b);
+        box.appendChild(b);
+      });
+    }
+
+    function choose(picked, correct, btn) {
+      if (answered) return;
+      answered = true;
+      const diff = Math.abs(picked - correct);
+      let pts = 0;
+      if (diff === 0) pts = 100;
+      else if (diff <= 40000) pts = 50;
+      else pts = 10;
+      score += pts;
+      document.getElementById('score').textContent = score;
+      document.getElementById('g-feedback').textContent =
+        pts === 100 ? '¡Exacto! +100 puntos. Precio real: ' + fmt(correct)
+        : pts === 50 ? 'Muy cerca. +50. Precio real: ' + fmt(correct)
+        : 'No era ese. +10. Precio real: ' + fmt(correct);
+      document.querySelectorAll('.game-opt').forEach(b => { b.disabled = true; });
+      btn.style.outline = '3px solid #93c5fd';
+      document.getElementById('btn-next').hidden = false;
+    }
+
+    document.getElementById('btn-start').onclick = start;
+    document.getElementById('btn-restart').onclick = start;
+    document.getElementById('btn-next').onclick = () => {
+      round++;
+      if (round >= 5) {
+        document.getElementById('game-play').hidden = true;
+        document.getElementById('game-end').hidden = false;
+        document.getElementById('final-score').textContent = score;
+      } else showRound();
+    };
+  </script>
+</body>
+</html>

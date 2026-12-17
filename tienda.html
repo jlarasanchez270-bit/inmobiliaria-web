@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Tienda de servicios inmobiliarios de Inmobiliaria Valencia. Pedidos en modo de prueba sin cobros reales.">
+  <title>Tienda | Inmobiliaria Valencia</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container header__inner">
+      <a href="index.html" class="logo">Inmobiliaria<span>.</span></a>
+      <nav class="nav" aria-label="Menú principal">
+        <ul class="nav__list">
+          <li class="nav__item"><a href="#" class="nav__link">Comprar <span class="arrow">▼</span></a>
+            <ul class="submenu">
+              <li><a href="propiedades.html">Pisos en venta</a></li>
+              <li><a href="aticos.html">Áticos</a></li>
+              <li><a href="obra-nueva.html">Obra nueva</a></li>
+              <li><a href="tienda.html">Tienda de servicios</a></li>
+            </ul>
+          </li>
+          <li class="nav__item"><a href="minijuego.html" class="nav__link">Minijuego</a></li>
+          <li class="nav__item"><a href="contacto.html" class="nav__link">Contacto</a></li>
+        </ul>
+      </nav>
+      <a href="#carrito" class="btn btn--primary" id="btn-carrito">Carrito (<span id="cart-count">0</span>)</a>
+      <button class="menu-toggle" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <section class="page-header">
+    <div class="container">
+      <h1>Tienda de servicios</h1>
+      <p>Servicios de valor añadido. <strong>Pago en modo de prueba</strong> — no se realizan cobros reales.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="propiedades-grid" id="productos">
+        <article class="propiedad-card" data-id="val" data-nombre="Valoración de vivienda" data-precio="49">
+          <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=800&q=80" alt="Valoración de vivienda">
+          <div class="propiedad-card__body">
+            <div class="propiedad-card__precio">49 €</div>
+            <h2 class="propiedad-card__titulo">Valoración de vivienda</h2>
+            <p class="propiedad-card__meta">Informe orientativo del valor de mercado en Valencia.</p>
+            <button type="button" class="btn btn--primary add-cart">Añadir al carrito</button>
+          </div>
+        </article>
+        <article class="propiedad-card" data-id="tour" data-nombre="Visita virtual 3D" data-precio="79">
+          <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80" alt="Visita virtual">
+          <div class="propiedad-card__body">
+            <div class="propiedad-card__precio">79 €</div>
+            <h2 class="propiedad-card__titulo">Visita virtual 3D</h2>
+            <p class="propiedad-card__meta">Recorrido digital de la propiedad para compradores a distancia.</p>
+            <button type="button" class="btn btn--primary add-cart">Añadir al carrito</button>
+          </div>
+        </article>
+        <article class="propiedad-card" data-id="pack" data-nombre="Pack documentación compraventa" data-precio="35">
+          <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=800&q=80" alt="Pack documentación">
+          <div class="propiedad-card__body">
+            <div class="propiedad-card__precio">35 €</div>
+            <h2 class="propiedad-card__titulo">Pack documentación</h2>
+            <p class="propiedad-card__meta">Guía de trámites y checklist para comprar o vender.</p>
+            <button type="button" class="btn btn--primary add-cart">Añadir al carrito</button>
+          </div>
+        </article>
+        <article class="propiedad-card" data-id="asesor" data-nombre="Asesoría hipoteca (1h)" data-precio="60">
+          <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=800&q=80" alt="Asesoría hipoteca">
+          <div class="propiedad-card__body">
+            <div class="propiedad-card__precio">60 €</div>
+            <h2 class="propiedad-card__titulo">Asesoría hipoteca (1 h)</h2>
+            <p class="propiedad-card__meta">Sesión orientativa sobre financiación y gastos asociados.</p>
+            <button type="button" class="btn btn--primary add-cart">Añadir al carrito</button>
+          </div>
+        </article>
+      </div>
+
+      <div id="carrito" class="carrito-box">
+        <h2>Tu carrito</h2>
+        <div id="cart-items"><p class="text-muted">El carrito está vacío.</p></div>
+        <p class="cart-total">Total: <strong id="cart-total">0 €</strong></p>
+
+        <form id="checkout-form" class="contacto-form" style="margin-top:1.5rem;display:none;">
+          <h3 style="margin-bottom:1rem;color:var(--primary);">Pago en modo de prueba</h3>
+          <p style="font-size:0.9rem;color:var(--text-light);margin-bottom:1rem;">No se realizará ningún cobro real. Completa los datos para simular el pedido.</p>
+          <div class="form-group">
+            <label for="c-nombre">Nombre completo *</label>
+            <input type="text" id="c-nombre" name="nombre" required autocomplete="name">
+          </div>
+          <div class="form-group">
+            <label for="c-email">Email *</label>
+            <input type="email" id="c-email" name="email" required autocomplete="email">
+          </div>
+          <div class="form-group">
+            <label for="c-tarjeta">Número de tarjeta (prueba) *</label>
+            <input type="text" id="c-tarjeta" name="tarjeta" required placeholder="4111 1111 1111 1111" inputmode="numeric">
+          </div>
+          <div class="form-group honeypot" aria-hidden="true">
+            <label for="c-web">Web</label>
+            <input type="text" id="c-web" name="website" tabindex="-1" autocomplete="off">
+          </div>
+          <div class="form-group form-check">
+            <label>
+              <input type="checkbox" id="c-privacidad" required>
+              Acepto la <a href="privacidad.html" target="_blank">política de privacidad</a> y las <a href="condiciones-venta.html" target="_blank">condiciones de venta</a> *
+            </label>
+          </div>
+          <button type="submit" class="btn btn--primary" style="width:100%">Confirmar pedido (modo prueba)</button>
+        </form>
+
+        <div id="pedido-ok" class="pedido-ok" hidden>
+          <h3>✓ Pedido confirmado</h3>
+          <p>Gracias. Tu pedido de prueba <strong id="pedido-id"></strong> se ha registrado correctamente.</p>
+          <p>No se ha realizado ningún cobro. Recibirás un resumen en el email indicado (simulado).</p>
+          <button type="button" class="btn btn--primary" id="nuevo-pedido">Hacer otro pedido</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__col">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="aviso-legal.html">Aviso legal</a></li>
+            <li><a href="privacidad.html">Privacidad</a></li>
+            <li><a href="cookies.html">Cookies</a></li>
+            <li><a href="condiciones-venta.html">Condiciones de venta</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h4>Enlaces</h4>
+          <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="tienda.html">Tienda</a></li>
+            <li><a href="contacto.html">Contacto</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom"><p>© 2026 Inmobiliaria Valencia. Tienda en modo de prueba.</p></div>
+    </div>
+  </footer>
+
+  <script src="common.js"></script>
+  <script src="tienda.js"></script>
+</body>
+</html>

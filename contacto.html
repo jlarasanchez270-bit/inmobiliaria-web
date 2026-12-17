@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contacta con Inmobiliaria Valencia. Formulario, teléfono, email y mapa de la oficina en Calle Colón.">
   <title>Contacto | Inmobiliaria Valencia</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -12,48 +14,13 @@
       <a href="index.html" class="logo">Inmobiliaria<span>.</span></a>
       <nav class="nav" aria-label="Menú principal">
         <ul class="nav__list">
-          <li class="nav__item"><a href="#" class="nav__link">Comprar <span class="arrow">▼</span></a>
-            <ul class="submenu">
-              <li><a href="propiedades.html">Pisos en venta</a></li>
-              <li><a href="propiedades.html">Casas y chalets</a></li>
-              <li><a href="propiedades.html">Áticos</a></li>
-              <li><a href="propiedades.html">Obra nueva</a></li>
-            </ul>
-          </li>
-          <li class="nav__item"><a href="#" class="nav__link">Alquilar <span class="arrow">▼</span></a>
-            <ul class="submenu">
-              <li><a href="propiedades.html">Pisos de alquiler</a></li>
-              <li><a href="propiedades.html">Casas de alquiler</a></li>
-              <li><a href="propiedades.html">Habitaciones</a></li>
-              <li><a href="propiedades.html">Locales comerciales</a></li>
-            </ul>
-          </li>
-          <li class="nav__item"><a href="#" class="nav__link">Vender <span class="arrow">▼</span></a>
-            <ul class="submenu">
-              <li><a href="contacto.html">Valorar mi vivienda</a></li>
-              <li><a href="contacto.html">Publicar anuncio</a></li>
-              <li><a href="contacto.html">Asesoramiento de venta</a></li>
-            </ul>
-          </li>
-          <li class="nav__item"><a href="#" class="nav__link">Blog <span class="arrow">▼</span></a>
-            <ul class="submenu">
-              <li><a href="blog.html">Cómo comprar una casa</a></li>
-              <li><a href="blog.html">Cómo vender tu vivienda</a></li>
-              <li><a href="blog.html">Consejos de hipoteca</a></li>
-              <li><a href="blog.html">Guías y trámites</a></li>
-            </ul>
-          </li>
-          <li class="nav__item"><a href="#" class="nav__link">Nosotros <span class="arrow">▼</span></a>
-            <ul class="submenu">
-              <li><a href="descripcion.html">Quiénes somos</a></li>
-              <li><a href="descripcion.html">Nuestro equipo</a></li>
-              <li><a href="contacto.html">Oficinas</a></li>
-              <li><a href="contacto.html">Contacto</a></li>
-            </ul>
-          </li>
+          <li class="nav__item"><a href="propiedades.html" class="nav__link">Propiedades</a></li>
+          <li class="nav__item"><a href="tienda.html" class="nav__link">Tienda</a></li>
+          <li class="nav__item"><a href="minijuego.html" class="nav__link">Minijuego</a></li>
+          <li class="nav__item"><a href="contacto.html" class="nav__link">Contacto</a></li>
         </ul>
       </nav>
-      <a href="contacto.html" class="btn btn--primary">Agendar visita</a>
+      <a href="tienda.html" class="btn btn--primary">Tienda</a>
       <button class="menu-toggle" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span><span></span></button>
     </div>
   </header>
@@ -61,39 +28,58 @@
   <section class="page-header">
     <div class="container">
       <h1>Contacto</h1>
-      <p>Estamos aquí para ayudarte. Escríbenos o solicita una visita.</p>
+      <p>Estamos aquí para ayudarte. Escríbenos o visita nuestra oficina.</p>
     </div>
   </section>
 
   <section class="section">
-    <div class="container">
-      <form class="contacto-form" action="#" method="post">
+    <div class="container contacto-layout">
+      <div class="contacto-info">
+        <h2>Datos de contacto</h2>
+        <p><strong>Dirección:</strong><br>Calle Colón 45, 46004<br>Valencia, España</p>
+        <p><strong>Teléfono:</strong><br><a href="tel:+34963123456">963 123 456</a></p>
+        <p><strong>Email:</strong><br><a href="mailto:info@inmobiliariavalencia.es">info@inmobiliariavalencia.es</a></p>
+        <p><strong>Horario:</strong><br>Lunes a viernes 9:30 – 19:00<br>Sábados 10:00 – 14:00</p>
+        <div class="mapa-wrap">
+          <iframe title="Mapa de la oficina en Calle Colón, Valencia" src="https://www.openstreetmap.org/export/embed.html?bbox=-0.377%2C39.465%2C-0.365%2C39.473&amp;layer=mapnik&amp;marker=39.469%2C-0.371" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+
+      <form class="contacto-form" id="form-contacto" novalidate>
+        <h2 style="margin-bottom:1rem;color:var(--primary);font-size:1.25rem;">Envíanos un mensaje</h2>
         <div class="form-group">
-          <label for="nombre">Nombre completo</label>
-          <input type="text" id="nombre" name="nombre" required placeholder="Tu nombre">
+          <label for="nombre">Nombre completo *</label>
+          <input type="text" id="nombre" name="nombre" required autocomplete="name" placeholder="Tu nombre">
+          <span class="error-msg" id="err-nombre"></span>
         </div>
         <div class="form-group">
-          <label for="email">Email</label>
-          <input type="email" id="email" name="email" required placeholder="tu@email.com">
+          <label for="email">Email *</label>
+          <input type="email" id="email" name="email" required autocomplete="email" placeholder="tu@email.com">
+          <span class="error-msg" id="err-email"></span>
         </div>
         <div class="form-group">
           <label for="telefono">Teléfono</label>
-          <input type="tel" id="telefono" name="telefono" placeholder="600 000 000">
+          <input type="tel" id="telefono" name="telefono" autocomplete="tel" placeholder="600 000 000">
         </div>
         <div class="form-group">
-          <label for="interes">Estoy interesado en</label>
-          <select id="interes" name="interes">
-            <option value="piso-russafa">Piso en Russafa (285.000 €)</option>
-            <option value="otra">Otra propiedad</option>
-            <option value="vender">Vender mi vivienda</option>
-            <option value="alquilar">Alquilar</option>
-          </select>
+          <label for="mensaje">Mensaje *</label>
+          <textarea id="mensaje" name="mensaje" required placeholder="Cuéntanos qué necesitas..."></textarea>
+          <span class="error-msg" id="err-mensaje"></span>
         </div>
-        <div class="form-group">
-          <label for="mensaje">Mensaje</label>
-          <textarea id="mensaje" name="mensaje" placeholder="Cuéntanos qué necesitas..."></textarea>
+        <!-- Antispam honeypot -->
+        <div class="form-group honeypot" aria-hidden="true">
+          <label for="website">Web</label>
+          <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+        </div>
+        <div class="form-group form-check">
+          <label>
+            <input type="checkbox" id="privacidad" name="privacidad" required>
+            He leído y acepto la <a href="privacidad.html" target="_blank">política de privacidad</a> *
+          </label>
+          <span class="error-msg" id="err-privacidad"></span>
         </div>
         <button type="submit" class="btn btn--primary" style="width:100%">Enviar consulta</button>
+        <p id="form-ok" class="form-ok" hidden role="status">✓ Mensaje enviado correctamente. Te responderemos lo antes posible.</p>
       </form>
     </div>
   </section>
@@ -102,63 +88,55 @@
     <div class="container">
       <div class="footer__grid">
         <div class="footer__col">
-          <h4>Contacto</h4>
-          <p>Calle Colón 45, 46004<br>Valencia, España</p>
-          <p>Tel: <a href="tel:+34963123456">963 123 456</a></p>
-          <p>Email: <a href="mailto:info@inmobiliariavalencia.es">info@inmobiliariavalencia.es</a></p>
-        </div>
-        <div class="footer__col">
-          <h4>Enlaces rápidos</h4>
-          <ul>
-            <li><a href="index.html">Inicio</a></li>
-            <li><a href="propiedades.html">Propiedades</a></li>
-            <li><a href="blog.html">Blog</a></li>
-            <li><a href="contacto.html">Contacto</a></li>
-          </ul>
-        </div>
-        <div class="footer__col">
           <h4>Legal</h4>
           <ul>
-            <li><a href="#">Aviso legal</a></li>
-            <li><a href="#">Política de privacidad</a></li>
-            <li><a href="#">Política de cookies</a></li>
-            <li><a href="#">Términos y condiciones</a></li>
+            <li><a href="aviso-legal.html">Aviso legal</a></li>
+            <li><a href="privacidad.html">Privacidad</a></li>
+            <li><a href="cookies.html">Cookies</a></li>
           </ul>
         </div>
         <div class="footer__col">
-          <h4>Síguenos</h4>
-          <div class="footer__social">
-            <a href="#" aria-label="Facebook">Fb</a>
-            <a href="#" aria-label="Instagram">Ig</a>
-            <a href="#" aria-label="Twitter">X</a>
-            <a href="#" aria-label="LinkedIn">In</a>
-          </div>
+          <h4>Enlaces</h4>
+          <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="tienda.html">Tienda</a></li>
+            <li><a href="minijuego.html">Minijuego</a></li>
+          </ul>
         </div>
       </div>
-      <div class="footer__bottom">
-        <p>© 2026 Inmobiliaria Valencia. Todos los derechos reservados.</p>
-      </div>
+      <div class="footer__bottom"><p>© 2026 Inmobiliaria Valencia.</p></div>
     </div>
   </footer>
 
+  <script src="common.js"></script>
   <script>
-    const toggle = document.querySelector('.menu-toggle');
-    const nav = document.querySelector('.nav');
-    toggle.addEventListener('click', () => {
-      const isOpen = nav.classList.toggle('is-open');
-      toggle.classList.toggle('is-active');
-      toggle.setAttribute('aria-expanded', isOpen);
-    });
-    document.querySelectorAll('.nav__item').forEach(item => {
-      const link = item.querySelector('.nav__link');
-      if (link && item.querySelector('.submenu')) {
-        link.addEventListener('click', (e) => {
-          if (window.innerWidth <= 980) {
-            e.preventDefault();
-            item.classList.toggle('is-open');
-          }
-        });
-      }
+    document.getElementById('form-contacto').addEventListener('submit', function (e) {
+      e.preventDefault();
+      // Antispam
+      if (document.getElementById('website').value.trim() !== '') return;
+
+      let ok = true;
+      const nombre = document.getElementById('nombre').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const mensaje = document.getElementById('mensaje').value.trim();
+      const priv = document.getElementById('privacidad').checked;
+
+      document.getElementById('err-nombre').textContent = nombre ? '' : 'El nombre es obligatorio.';
+      if (!nombre) ok = false;
+      document.getElementById('err-email').textContent =
+        !email ? 'El email es obligatorio.' : (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? 'Email no válido.' : '');
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) ok = false;
+      document.getElementById('err-mensaje').textContent = mensaje ? '' : 'El mensaje es obligatorio.';
+      if (!mensaje) ok = false;
+      document.getElementById('err-privacidad').textContent = priv ? '' : 'Debes aceptar la política de privacidad.';
+      if (!priv) ok = false;
+
+      if (!ok) return;
+
+      // Simula envío
+      document.getElementById('form-ok').hidden = false;
+      this.reset();
+      setTimeout(() => { document.getElementById('form-ok').hidden = true; }, 6000);
     });
   </script>
 </body>
